@@ -1,5 +1,10 @@
+<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/Home.kt
 package pe.edu.upc.easyshop.features.home.presentation
+========
+package pe.edu.upc.easyshop.features.home.presentation.home
+>>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/home/Home.kt
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,14 +50,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import pe.edu.upc.easyshop.R
-import pe.edu.upc.easyshop.core.ui.components.ProductCard
 import pe.edu.upc.easyshop.core.ui.components.RoundedIcon
 import pe.edu.upc.easyshop.core.ui.components.WidthSpacer
 import pe.edu.upc.easyshop.core.ui.theme.EasyShopTheme
+<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/Home.kt
 import pe.edu.upc.easyshop.shared.models.products
 
 @Composable
 fun Home() {
+========
+import pe.edu.upc.easyshop.features.home.presentation.di.PresentationModule.getHomeViewModel
+
+@Composable
+fun Home(viewModel: HomeViewModel, onTapProductCard: (Int) -> Unit) {
+>>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/home/Home.kt
 
     val categories = listOf("All", "Men", "Women", "Boys", "Girls")
 
@@ -209,11 +220,15 @@ fun Home() {
 
         LazyVerticalGrid(columns = GridCells.Fixed(2)) {
             items(products) { product ->
-                ProductCard(product)
+                ProductCard(product){
+                    Log.d("Home", product.id.toString())
+                    onTapProductCard(product.id)
+                }
             }
         }
     }
 }
+<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/Home.kt
 
 
 
@@ -224,3 +239,5 @@ fun HomePreview() {
         Home()
     }
 }
+========
+>>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/home/Home.kt

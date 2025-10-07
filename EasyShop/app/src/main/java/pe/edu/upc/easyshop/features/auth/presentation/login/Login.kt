@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/auth/presentation/Login.kt
 package pe.edu.upc.easyshop.features.auth.presentation
+========
+package pe.edu.upc.easyshop.features.auth.presentation.login
+>>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/auth/presentation/login/Login.kt
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,6 +30,10 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import pe.edu.upc.easyshop.core.ui.theme.EasyShopTheme
+<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/auth/presentation/Login.kt
+========
+import pe.edu.upc.easyshop.features.auth.presentation.di.PresentationModule.getLoginViewModel
+>>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/auth/presentation/login/Login.kt
 
 @Composable
 fun Login(onLogin: () -> Unit) {
@@ -97,7 +105,14 @@ fun Login(onLogin: () -> Unit) {
             }
         )
         Button(
+<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/auth/presentation/Login.kt
             onClick = onLogin,
+========
+            onClick = {
+                viewModel.login()
+                onLogin()
+            },
+>>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/auth/presentation/login/Login.kt
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(8.dp)

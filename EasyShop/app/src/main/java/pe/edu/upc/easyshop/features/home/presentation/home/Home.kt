@@ -1,8 +1,4 @@
-<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/Home.kt
-package pe.edu.upc.easyshop.features.home.presentation
-========
 package pe.edu.upc.easyshop.features.home.presentation.home
->>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/home/Home.kt
 
 import android.util.Log
 import androidx.compose.foundation.Image
@@ -37,6 +33,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -47,29 +45,23 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import pe.edu.upc.easyshop.R
 import pe.edu.upc.easyshop.core.ui.components.RoundedIcon
 import pe.edu.upc.easyshop.core.ui.components.WidthSpacer
-import pe.edu.upc.easyshop.core.ui.theme.EasyShopTheme
-<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/Home.kt
-import pe.edu.upc.easyshop.shared.models.products
 
 @Composable
-fun Home() {
-========
-import pe.edu.upc.easyshop.features.home.presentation.di.PresentationModule.getHomeViewModel
-
-@Composable
-fun Home(viewModel: HomeViewModel, onTapProductCard: (Int) -> Unit) {
->>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/home/Home.kt
+fun Home(viewModel: HomeViewModel = hiltViewModel(), onTapProductCard: (Int) -> Unit) {
 
     val categories = listOf("All", "Men", "Women", "Boys", "Girls")
 
     val selectedCategory = remember {
         mutableStateOf("All")
     }
+
+    val products by viewModel.products.collectAsState()
+
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
             modifier = Modifier
@@ -123,7 +115,7 @@ fun Home(viewModel: HomeViewModel, onTapProductCard: (Int) -> Unit) {
                         contentDescription = null
                     )
                 },
-                placeholder = { Text(stringResource(id = R.string.placeholder_search)) },
+                placeholder = { Text(stringResource(R.string.placeholder_search)) },
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(16.dp)
             )
@@ -139,12 +131,12 @@ fun Home(viewModel: HomeViewModel, onTapProductCard: (Int) -> Unit) {
 
         ) {
             Text(
-                stringResource(id = R.string.label_categories),
+                stringResource(R.string.label_categories),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f)
             )
-            TextButton(onClick = {}) { Text("See all") }
+            TextButton(onClick = {}) { Text(stringResource(R.string.button_see_all)) }
         }
 
         LazyRow {
@@ -210,12 +202,12 @@ fun Home(viewModel: HomeViewModel, onTapProductCard: (Int) -> Unit) {
 
         ) {
             Text(
-                stringResource(id = R.string.label_products),
+                stringResource(R.string.label_products),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f)
             )
-            TextButton(onClick = {}) { Text(stringResource(id = R.string.button_see_all)) }
+            TextButton(onClick = {}) { Text(stringResource(R.string.button_see_all)) }
         }
 
         LazyVerticalGrid(columns = GridCells.Fixed(2)) {
@@ -228,16 +220,3 @@ fun Home(viewModel: HomeViewModel, onTapProductCard: (Int) -> Unit) {
         }
     }
 }
-<<<<<<<< HEAD:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/Home.kt
-
-
-
-@Preview(showBackground = true)
-@Composable
-fun HomePreview() {
-    EasyShopTheme {
-        Home()
-    }
-}
-========
->>>>>>>> 5ebf4ee887c3e56974983535cbe31be629274cde:EasyShop/app/src/main/java/pe/edu/upc/easyshop/features/home/presentation/home/Home.kt
